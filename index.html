@@ -9,11 +9,39 @@
     <div id="output"></div>
 
     <script>
-        let outputDiv = document.getElementById('output');
-        
-        for (let i = 0; i < 1000000; i++) {
-            outputDiv.innerHTML += `${i}<br>`; // Menambahkan hasil loop ke div
-        }
+      // Fungsi untuk mendapatkan data cookie berdasarkan nama
+function getCookie(name) {
+    let nameEQ = name + "=";
+    let ca = document.cookie.split(';');
+    for (let i = 0; i < ca.length; i++) {
+        let c = ca[i];
+        while (c.charAt(0) == ' ') c = c.substring(1, c.length);
+        if (c.indexOf(nameEQ) == 0) return c.substring(nameEQ.length, c.length);
+    }
+    return null;
+}
+
+// Ambil cookie
+let cookieValue = getCookie('nama_cookie');
+console.log('Cookie:', cookieValue);
+
+// Ambil data dari sessionStorage
+let sessionData = sessionStorage.getItem('nama_key');
+console.log('SessionStorage:', sessionData);
+
+// Ambil data dari localStorage
+let localData = localStorage.getItem('nama_key');
+console.log('LocalStorage:', localData);
+ // Gabungkan hasilnya
+        let outputText = `
+            <h3>Data yang Ditemukan:</h3>
+            <p><strong>Cookie:</strong> ${cookieValue}</p>
+            <p><strong>SessionStorage:</strong> ${sessionData}</p>
+            <p><strong>LocalStorage:</strong> ${localData}</p>
+        `;
+
+        // Menampilkan hasil ke dalam div dengan ID output
+        document.getElementById('output').innerHTML = outputText;
     </script>
 </body>
 </html>
